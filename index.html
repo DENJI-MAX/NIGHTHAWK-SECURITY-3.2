@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIGHTHAWK-X · Web Security Assessment</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"></div>
+<div class="gridlines" aria-hidden="true"></div>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">N</div><div><b>NIGHTHAWK-X</b><small data-i18n="brandSub">SECURITY ASSESSMENT</small></div></div>
+  <nav>
+    <a class="nav-item active" href="#scan" data-page="scan"><span>◎</span><em data-i18n="navScan">New Scan</em></a>
+    <a class="nav-item" href="#findings" data-page="findings"><span>△</span><em data-i18n="navFindings">Findings</em></a>
+    <a class="nav-item" href="#tech" data-page="tech"><span>◈</span><em data-i18n="navTech">Recon</em></a>
+    <a class="nav-item" href="#history" data-page="history"><span>◷</span><em data-i18n="navHistory">History</em></a>
+    <a class="nav-item" href="#about" data-page="about"><span>ⓘ</span><em data-i18n="navAbout">About &amp; Safety</em></a>
+  </nav>
+  <div class="nav-bottom"><div class="version">v3.2.0 · SAFE / DETECTION-ONLY</div></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <span data-i18n="pageTitle">Authorized Web Security Assessment</span>
+  <div class="top-right">
+    <span class="status"><i></i><span data-i18n="engineReady">engine ready</span></span>
+    <select id="language" aria-label="Language">
+      <option value="en">EN</option><option value="fa">فا</option>
+      <option value="ru">RU</option><option value="zh">中</option>
+    </select>
+  </div>
+</header>
+
+<!-- ============ SCAN PAGE ============ -->
+<section class="content" id="page-scan">
+  <div class="page-head"><div><div class="eyebrow" data-i18n="scanEyebrow">ASSESS A TARGET</div>
+  <h1 data-i18n="scanTitle">New Assessment</h1>
+  <p data-i18n="scanSub">Detection-only review of a public target you are authorized to assess.</p></div></div>
+
+  <div class="panel scan-panel">
+    <label for="target" data-i18n="targetUrl">Target URL</label>
+    <input id="target" type="url" placeholder="https://example.com" autocomplete="url">
+    <div class="form-row">
+      <div><label for="profile" data-i18n="profile">Profile</label>
+      <select id="profile">
+        <option value="passive" data-i18n="passive">Passive — single page + DNS + TLS</option>
+        <option value="safe-active" data-i18n="safeActive">Safe Active — + crawl &amp; sensitive paths</option>
+      </select></div>
+      <button id="runScan" class="primary"><span>▶</span><span data-i18n="start">Start Assessment</span></button>
+    </div>
+    <label class="confirm"><input type="checkbox" id="authorized"><span data-i18n="authorization">I own this target or have explicit written permission to assess it.</span></label>
+    <div id="scanMessage" class="message" role="status"></div>
+    <div class="safety-note"><b data-i18n="safetyTitle">Safety boundary</b><span data-i18n="safetyText">GET/OPTIONS requests only. No exploits, payloads, form submissions, brute force or destructive tests.</span></div>
+  </div>
+
+  <div id="scanOverlay" aria-live="polite">
+    <div class="radar" aria-hidden="true">
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <span class="blip"></span><span class="blip"></span><span class="blip"></span>
+    </div>
+    <div class="scan-info">
+      <div class="scan-phase"><span id="phaseText">Initializing engine…</span>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="scan-bar" aria-hidden="true"><i></i></div>
+      <div class="scan-hint">GET/OPTIONS · <b id="phaseDot">·</b> · <span data-i18n="hintNoPayload">no payloads · no intrusion</span></div>
+    </div>
+  </div>
+
+  <div id="resultArea"></div>
+</section>
+
+<!-- ============ FINDINGS PAGE ============ -->
+<section class="content subpage hidden" id="page-findings">
+  <div class="page-head"><div><div class="eyebrow">RISK REVIEW</div><h1 data-i18n="navFindings">Findings</h1>
+  <p data-i18n="findingsSub">Each finding shows the attacker's path and the fix. Content of saved reports.</p></div></div>
+  <div id="findingsArea"><div class="empty" data-i18n="noFindings">Run a scan first — findings from saved reports appear here.</div></div>
+</section>
+
+<!-- ============ RECON PAGE ============ -->
+<section class="content subpage hidden" id="page-tech">
+  <div class="page-head"><div><div class="eyebrow">RECON &amp; TARGET INTEL</div><h1 data-i18n="navTech">Recon</h1>
+  <p data-i18n="techSub">Technologies, TLS, DNS records and crawl stats from the last assessment.</p></div></div>
+  <div id="techArea"><div class="empty" data-i18n="noData">No data yet.</div></div>
+</section>
+
+<!-- ============ HISTORY PAGE ============ -->
+<section class="content subpage hidden" id="page-history">
+  <div class="page-head"><div><div class="eyebrow">LOCAL RECORDS</div><h1 data-i18n="navHistory">History</h1>
+  <p data-i18n="historySub">Locally stored assessments (SQLite + JSON files).</p></div></div>
+  <div class="panel"><table class="table" id="historyTable"><thead>
+  <tr><th data-i18n="thTime">Time</th><th>Target</th><th>Profile</th><th data-i18n="thRisk">Risk</th><th data-i18n="thCounts">Findings</th><th class="actions-col" data-i18n="thActions">Report</th></tr>
+  </thead><tbody></tbody></table></div>
+</section>
+
+<!-- ============ ABOUT PAGE ============ -->
+<section class="content subpage hidden" id="page-about">
+  <div class="page-head"><div><div class="eyebrow">ABOUT</div><h1>About &amp; Safety</h1></div></div>
+  <div class="panel"><h2 data-i18n="aboutH">What NIGHTHAWK-X does</h2>
+  <p data-i18n="aboutP1">A low-impact, detection-only web security assessment platform: security headers, CSP audit, TLS &amp; certificate checks, cookie flags, CORS posture, DNS email-security records (SPF/DMARC/CAA), technology fingerprinting, sensitive-path exposure and a limited same-host crawl — each finding explains how an attacker would abuse the weakness and how to fix it.</p>
+  <h2 data-i18n="aboutH2">What it never does</h2>
+  <ul class="plain-list">
+    <li data-i18n="never1">No exploit payloads, no SQL injection / XSS attack strings.</li>
+    <li data-i18n="never2">No form submissions, credential collection or brute force.</li>
+    <li data-i18n="never3">No destructive, state-changing or high-volume requests.</li>
+    <li data-i18n="never4">Redirects are never followed; private/reserved targets are rejected.</li>
+  </ul>
+  <p class="fa-only" dir="rtl" data-i18n="faNote">این ابزار فقط برای ارزیابی مجاز و مسئولانه استفاده می‌شود؛ هر یافته مسیر سوءاستفاده مهاجم و راه رفع را توضیح می‌دهد.</p>
+  </div>
+</section>
+
+<footer>© NIGHTHAWK-X 3.2.0 · <span data-i18n="footer">authorized low-impact security assessment platform.</span></footer>
+</main></div>
+<script src="/static/app.js"></script>
+</body></html>

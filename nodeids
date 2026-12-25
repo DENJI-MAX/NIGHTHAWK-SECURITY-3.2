@@ -1,0 +1,11 @@
+[
+  "tests/test_scope.py::ScopeValidationTests::test_accept_public_ip",
+  "tests/test_scope.py::ScopeValidationTests::test_accept_public_resolution",
+  "tests/test_scope.py::ScopeValidationTests::test_reject_bad_scheme",
+  "tests/test_scope.py::ScopeValidationTests::test_reject_missing_target",
+  "tests/test_scope.py::ScopeValidationTests::test_reject_odd_port",
+  "tests/test_scope.py::ScopeValidationTests::test_reject_private_ipv4",
+  "tests/test_scope.py::ScopeValidationTests::test_reject_private_ipv6",
+  "tests/test_scope.py::ScopeValidationTests::test_reject_private_resolution",
+  "tests/test_scope.py::ScopeValidationTests::test_reject_query_and_fragment"
+]

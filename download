@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Local scan data
+data/nighthawk.sqlite3
+data/reports/*.json
+data/reports/*.html
+data/reports/*.md
+
+# OS
+.DS_Store
+Thumbs.db
