@@ -4,300 +4,294 @@
 
 ### WEB SECURITY ASSESSMENT PLATFORM
 
-**A lightweight, multilingual, detection-only security assessment engine — every finding pairs the attacker's path with the fix.**
+**A lightweight, multilingual, detection-only web security assessment platform. Every finding connects observed evidence, attacker impact, and practical remediation.**
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.x-black?style=flat-square&logo=flask)](https://flask.palletsprojects.com/)
-[![Version](https://img.shields.io/badge/Version-3.2.0-C47A43?style=flat-square)](https://github.com/DENJI-MAX/-NIGHTHAWK-X-3.0.0)
+[![Version](https://img.shields.io/badge/Version-3.2.0-C47A43?style=flat-square)](https://github.com/DENJI-MAX/NIGHTHAWK-SECURITY-3.2)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
 **OBSERVE · ANALYZE · EXPLAIN · REMEDIATE**
+
+[Overview](#overview) · [Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [CLI](#command-line-interface) · [Safety](#security-and-responsible-use)
 
 </div>
 
 ---
 
-## 01 / Overview
+## Overview
 
-NIGHTHAWK-X is a Python-powered web security assessment platform that provides structured, evidence-based visibility into the observable security posture of public web infrastructure.
+NIGHTHAWK-X is a Python-based web security assessment platform for identifying observable security configuration weaknesses on websites you own or are explicitly authorized to assess.
 
-Version 3.2.0 is the widest detection release of the 3.x engine — everything a full recon-and-analysis pass can do **without a single exploit payload**:
+Version **3.2.0** combines a Flask dashboard and command-line interface (CLI), using a shared assessment engine. It is designed for low-impact, detection-only checks. It does not attempt to exploit discovered issues.
 
-- **15 check modules** — all modules of 3.1 plus six new: JavaScript library & version risk inventory, hard-coded secret pattern scan (redacted evidence), header value-level analysis, HTTP methods disclosure, DNS-only subdomain inventory with dangling-CNAME takeover hints, and extended .well-known coverage.
-- **71 sensitive-path exposure probes** (up from 33) with content-signature verification to suppress false positives — `.git`, `.env` variants, SSH keys, logs, Tomcat/Solr/Kibana panels, WordPress surfaces, directory listings, and more.
-- **Subdomain reconnaissance via pure DNS** — 40 common names resolved, non-production exposure flagged, dangling CNAMEs against takeover-prone services reported. Zero web requests to the target for this module.
-- **Attack-path analysis for every finding** — each report entry explains *how a real attacker would abuse the observed weakness* and *exactly how to fix it*, with CWE + OWASP Top-10 (2021) mappings.
-- **A raw-socket DNS resolver** (no extra dependencies) for A / CNAME / TXT / MX / CAA inspection.
-- **Three export formats** — standalone printable HTML report, JSON, and Markdown — from both the dashboard and the CLI.
-- **A redesigned animated dashboard** — dark charcoal with orange accents, a live particle-network background, a radar sweep overlay while scanning, an animated score gauge, staggered finding reveals, four languages (English, Persian RTL, Russian, Chinese), severity chips, and one-click report downloads. A `prefers-reduced-motion` mode disables all animation for accessibility.
-- **Operational safety** — a scan time budget, reachability fast-fail, and strict scope validation.
+### At a glance
 
-> The platform focuses on identifying observable security configuration issues. It deliberately does **not** perform exploitation, payload injection, form submission, brute force, or destructive testing.
+- **15 assessment check modules** covering transport security, headers, cookies, HTML, JavaScript libraries, secrets exposure, DNS, subdomains, and more.
+- **Passive** and **Safe Active** assessment profiles.
+- **71 sensitive-path checks** with content-signature verification.
+- **DNS-only subdomain inventory** with exposure and dangling-CNAME hints.
+- **Finding explanations** with observed evidence, impact context, remediation guidance, and CWE/OWASP references.
+- **Three report formats:** standalone HTML, JSON, and Markdown.
+- **Four dashboard languages:** English, Persian (RTL), Russian, and Chinese.
+- **Local report history** using SQLite and JSON files.
 
-## 02 / What the assessment covers
+> NIGHTHAWK-X is a detection and assessment tool, not an exploitation framework. It does not perform brute force, submit forms, execute exploit payloads, or intentionally change target data.
 
-| Module | Checks (selection) | Findings reference |
-|---|---|---|
-| Transport / TLS | certificate validation & expiry horizon, protocol version, weak ciphers, HSTS coverage + max-age quality | CWE-319/324/327, OWASP A02 |
-| Security headers | CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, COOP, COEP | CWE-79/1021/430, OWASP A03/A05 |
-| Header value analysis | weak Referrer-Policy values, `*=()` Permissions-Policy, deprecated `ALLOW-FROM`, CSP hardening directives, public cacheability | CWE-200/693/732, OWASP A05 |
-| CSP deep audit | report-only mode, `unsafe-inline` / `unsafe-eval`, wildcard sources, missing `object-src` / `base-uri` | CWE-79, OWASP A03 |
-| CORS posture | reflected-origin, `*` + credentials, exposed cookie headers | CWE-942, OWASP A05 |
-| Cookies | per-cookie Secure / HttpOnly / SameSite audit, `SameSite=None` without Secure, **session-ID entropy estimation** | CWE-1004/330/352 |
-| Technology fingerprint | server banners, version strings, CMS / framework / CDN markers in HTML and cookies | CWE-200, OWASP A06 |
-| HTML audit | form action & method risks, mixed content, SRI on third-party scripts, sensitive comments, internal IPs, cache-control on form pages | CWE-311/598/353 |
-| JS libraries *(new)* | library inventory + versions, documented CVE risk hints (e.g. jQuery < 3.5.0), EOL library warnings, third-party script host inventory | CWE-1104, OWASP A06 |
-| Secret scan *(new)* | AWS/Stripe/GitHub/Slack/Google key patterns, private key blocks, hard-coded credentials in script, internal hostnames — evidence redacted | CWE-798/321, OWASP A02 |
-| Well-known files | robots.txt sensitive-directory disclosure, security.txt, sitemap | CWE-538 |
-| .well-known extension *(new)* | OIDC discovery exposure, RFC 9116 security.txt quality (Contact/Expires), change-password convention, sitemap URL inventory & privileged paths | CWE-200/1051/538 |
-| DNS email security | SPF, DMARC policy, CAA issuance constraints, MX inventory | CWE-290/295, OWASP A07 |
-| Subdomain recon *(new, DNS-only)* | 40 common subdomain resolutions, non-production exposure, dangling CNAME → takeover-prone service hints | CWE-350, OWASP A05 |
-| HTTP methods *(safe-active, new)* | single OPTIONS → Allow disclosure, TRACE / write-method exposure | CWE-650, OWASP A05 |
-| Sensitive paths *(safe-active)* | **71 probes** — `.git` (HEAD/config/index), `.env` variants, backup archives, SQL dumps, SSH keys, `.bash_history`, logs, phpinfo, actuator (root/health/env/heapdump), Tomcat/Solr/Kibana panels, WordPress surfaces, directory listings, and more — **detection only, content-signature verified** | CWE-541/548, OWASP A05/A06 |
-| Crawler *(safe-active)* | same-host limited crawl (≤ 8 pages), 5xx leaks, mixed content and internal IPs on internal pages | CWE-209/200 |
+## Features
+
+| Area | What it checks |
+|---|---|
+| Transport & TLS | Certificate validity and expiry, TLS versions and cipher posture, HTTPS and HSTS |
+| Security headers | CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP/COEP and related headers |
+| Header analysis | Risky header values, CSP hardening opportunities, cache policy signals |
+| CORS | Observable cross-origin policy issues using a limited safe-active check |
+| Cookies | Secure, HttpOnly and SameSite attributes; session identifier quality hints |
+| Technology fingerprinting | Server, framework, CMS and library indicators exposed by responses |
+| HTML audit | Forms, mixed content, third-party scripts, SRI, comments and internal-address disclosures |
+| JavaScript libraries | Detected library names, versions and known version-risk hints |
+| Secret-pattern detection | Potential exposed key or credential patterns, with report evidence redacted |
+| Well-known resources | robots.txt, security.txt, sitemap and selected standard discovery resources |
+| DNS email security | SPF, DMARC, CAA and MX records |
+| Subdomain inventory | DNS lookups for common names and dangling-CNAME risk hints |
+| HTTP methods | Limited OPTIONS-based method disclosure check |
+| Sensitive paths | 71 read-only paths checked with response-signature verification |
+| Crawler | Limited same-host crawl for selected page-level disclosures |
 
 ### Assessment profiles
 
-**Passive** — one page fetch, TLS handshake, DNS lookups (email records + subdomain inventory, pure DNS), robots/security.txt: roughly 4 HTTP requests total.
+**Passive**
 
-**Safe Active** — adds the same-host crawl, the 71 sensitive-path probes, one CORS origin observation, one OPTIONS methods query, and extended .well-known files: read-only GET/OPTIONS traffic only.
+A low-impact profile focused on the primary page, TLS information, DNS records and selected public metadata.
 
-## 03 / Attack-path analysis (the point of the report)
+**Safe Active**
 
-Every finding carries five components:
+Adds limited same-host crawling and read-only GET/OPTIONS checks for selected paths and configuration signals. It does not submit forms or perform state-changing actions.
 
-```text
-┌────────────────────────────────────────────────────────────┐
-│ F-01  [Medium]  HSTS not enabled                           │
-│ refs: CWE-319 · OWASP A02:2021                             │
-│                                                            │
-│ ⚔ Attack scenario — how an attacker uses this             │
-│   Without HSTS, a user who types the domain makes at       │
-│   least one plaintext request before the redirect. An     │
-│   on-path attacker hijacks that first request and keeps    │
-│   the victim on http:// for the whole session (SSL strip). │
-│                                                            │
-│ 🔭 Evidence observed: no Strict-Transport-Security header │
-│ ✓ Remediation: send max-age=31536000; includeSubDomains   │
-└────────────────────────────────────────────────────────────┘
-```
+The number of requests can vary by target and the checks that are applicable.
 
-The report is written for **defenders**: it describes the attacker's technique so owners understand *why* the finding matters, then gives the concrete fix.
+## Screenshots
 
-## 04 / Dashboard
+### Dashboard
+![NIGHTHAWK-X dashboard](dashboard.png)
 
-![Dashboard](screenshots/dashboard.png)
+### Assessment results
+![NIGHTHAWK-X scan results](scan-results.png)
 
-The dashboard is dark, animated and quiet: a five-item sidebar (Scan, Findings, Recon, History, About), a drifting particle-network background with a soft amber aurora, a single assessment card, and results that render inline. While the engine runs, a radar-sweep overlay ticks through the live assessment phases; when results arrive, the score gauge fills in an animated arc with a counting score and findings reveal one after another.
+### Finding analysis
+![Finding attack-path analysis](attack-analysis.png)
 
-![Scan results with attack-path analysis](screenshots/attack-analysis.png)
+### Standalone HTML report
+![Standalone HTML report](html-report.png)
 
-Findings expand in place to show the full attack scenario, observed evidence, remediation, and CWE/OWASP references — no page reloads.
+### Persian interface (RTL)
+![Persian RTL dashboard](persian-rtl.png)
 
-![Standalone HTML report](screenshots/html-report.png)
+## How findings are presented
 
-Reports are self-contained HTML (also JSON / Markdown) — printable, archivable, and safe to email to a client.
+Each finding is intended to help a site owner understand and address an observed issue. Depending on the check, a finding can include:
 
-### Language support
+1. **Title and severity** to summarize the issue.
+2. **Evidence** describing the response or configuration that was observed.
+3. **Impact context** explaining why the condition may matter.
+4. **Remediation** with practical defensive guidance.
+5. **References** such as relevant CWE and OWASP categories.
 
-Four languages ship in the dashboard: English (`en`), Persian (`fa`, full RTL), Russian (`ru`), Chinese (`zh`).
+Findings are indicators for investigation, not proof that a site has been compromised.
 
-![Persian RTL dashboard](screenshots/persian-rtl.png)
+## Project structure
 
-## 05 / Architecture
+The repository currently keeps its Python modules and dashboard assets in the project root:
 
 ```text
-NIGHTHAWK-X/
-│
-├── app.py                    Flask dashboard + REST API
-├── cli.py                    command-line workflow
-├── config.py                 tunables (timeouts, budgets, limits)
-│
-├── scanner/
-│   ├── engine.py             orchestrator, scoring, risk grade
-│   ├── scope.py              public-target validation
-│   ├── http_client.py        strict low-impact HTTP layer
-│   ├── minidns.py            raw-socket DNS (A/CNAME/TXT/MX/CAA)
-│   ├── storage.py            SQLite history + JSON files
-│   ├── report.py             HTML / Markdown renderers
-│   └── checks/
-│       ├── transport.py      TLS / certificate / HSTS
-│       ├── headers.py        security headers + CSP + CORS
-│       ├── headers_extra.py  header value-level analysis
-│       ├── cookies.py        per-cookie flags + session entropy
-│       ├── fingerprint.py    technology detection
-│       ├── html_audit.py    forms, mixed content, SRI, comments
-│       ├── js_libraries.py   JS library inventory + risk hints
-│       ├── secrets_scan.py   credential pattern scan (redacted)
-│       ├── wellknown.py      robots.txt / security.txt
-│       ├── wellknown_ext.py  OIDC / change-password / sitemap
-│       ├── dns_records.py    SPF / DMARC / CAA / MX
-│       ├── subdomains.py     DNS-only subdomain recon
-│       ├── http_methods.py  OPTIONS → Allow disclosure
-│       ├── disclosure.py     sensitive-path probes (71)
-│       └── crawler.py        same-host limited crawl
-│
-├── templates/index.html      dashboard
-├── static/app.js             i18n × 4 languages, rendering
-├── static/style.css          dark minimal theme
-│
-├── data/reports/             JSON report storage
-├── docs/                     architecture, safety, modules, checks
-├── tests/test_scope.py       scope-validation unit tests
-└── screenshots/             images used by this README
+NIGHTHAWK-SECURITY-3.2/
+├── app.py                 # Flask dashboard and API
+├── cli.py                 # Command-line interface
+├── engine.py              # Shared assessment orchestration
+├── config.py              # Application configuration and version
+├── scope.py               # Target and scope validation
+├── http_client.py         # Controlled HTTP request layer
+├── minidns.py             # DNS resolver
+├── transport.py           # TLS and transport checks
+├── headers.py             # Security headers and CORS checks
+├── headers_extra.py       # Header value analysis
+├── cookies.py             # Cookie checks
+├── fingerprint.py         # Technology fingerprinting
+├── html_audit.py          # HTML and form inspection
+├── js_libraries.py        # JavaScript library inventory
+├── secrets_scan.py        # Redacted secret-pattern checks
+├── wellknown.py           # Well-known resource checks
+├── wellknown_ext.py       # Extended well-known checks
+├── dns_records.py         # DNS email-security checks
+├── subdomains.py          # DNS-only subdomain inventory
+├── http_methods.py        # HTTP method disclosure check
+├── disclosure.py          # Sensitive-path checks
+├── crawler.py             # Limited same-host crawler
+├── finding.py             # Finding representation
+├── report.py              # HTML and Markdown report rendering
+├── storage.py             # SQLite and JSON persistence
+├── index.html              # Dashboard page
+├── app.js                  # Dashboard behavior and translations
+├── style.css               # Dashboard styling
+├── requirements.txt        # Runtime dependencies
+├── pyproject.toml           # Python project metadata
+├── test_scope.py            # Scope validation tests
+├── dashboard.png            # Dashboard screenshot
+├── scan-results.png         # Results screenshot
+├── attack-analysis.png      # Finding analysis screenshot
+├── html-report.png          # HTML report screenshot
+├── persian-rtl.png          # Persian dashboard screenshot
+├── installation.md          # Installation notes
+├── architecture.md          # Architecture notes
+├── modules.md               # Module reference
+├── checks.md                # Check catalog
+├── safety.md                # Safety guidelines
+└── LICENSE
 ```
 
-### Execution flow
-
-```text
-        USER
-         |
-   DASHBOARD / CLI
-         |
-  SCOPE VALIDATION ── rejects private/reserved IPs, odd ports, non-DNS targets
-         |
-   ASSESSMENT ENGINE ── time budget, reachability fast-fail
-         |
-    CHECK MODULES (15)
-         |
-  FINDINGS + ATTACK-PATH ANALYSIS
-         |
-  SQLITE + JSON / HTML / MD EXPORTS
-```
-
-## 06 / Installation
+## Installation
 
 ### Requirements
 
-- Python 3.11 or newer
+- Python **3.11 or newer**
 - pip
 - Windows 10/11 or Linux
-- Internet connection for dependency installation
+- Internet access to install the Python dependencies
 
-### Step 1. Clone the repository
+### 1. Clone this repository
 
 ```bash
-git clone https://github.com/DENJI-MAX/-NIGHTHAWK-X-3.0.0.git
-cd NIGHTHAWK-X-3.0.0
+git clone https://github.com/DENJI-MAX/NIGHTHAWK-SECURITY-3.2.git
+cd NIGHTHAWK-SECURITY-3.2
 ```
 
-### Step 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
-**Windows (PowerShell):**
+**Windows PowerShell**
 
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-**Linux:**
+**Linux**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### Step 3. Install dependencies
+### 3. Install dependencies
 
 ```bash
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### Step 4. Launch the dashboard
+The runtime dependencies are Flask, Requests, and Beautiful Soup. The DNS resolver uses Python's standard library.
+
+### 4. Start the dashboard
 
 ```bash
 python app.py
 ```
 
-Open <http://127.0.0.1:5000>, pick a profile, confirm authorization, and assess.
+Then open:
 
-## 07 / Command-line interface
+[`http://127.0.0.1:5000`](http://127.0.0.1:5000)
+
+Only run the dashboard in an environment you trust. The default configuration is intended for local use.
+
+## Command-line interface
+
+The CLI requires an explicit authorization confirmation.
+
+**Passive assessment**
 
 ```bash
-# passive assessment
 python cli.py https://example.com --confirm-authorized
-
-# safe-active (crawl + sensitive paths + CORS observation)
-python cli.py https://example.com --profile safe-active --confirm-authorized
-
-# export every format
-python cli.py https://example.com --confirm-authorized \
-    --html report.html --json report.json --md report.md
 ```
 
-Sample console output:
-
-```text
-NIGHTHAWK-X 3.2.0 | https://example.com | profile: safe-active
-Risk: Medium | score 33/100 | grade B | 3.6s
-Findings: 10 (Medium: 3 · Low: 3 · Info: 4)
-  [Medium ] F-01 HSTS not enabled
-  [Medium ] F-02 Missing security header: Content-Security-Policy
-  ...
-Checks executed: 32 | requests issued: 81
-```
-
-Replace the example target with a website you own or have explicit permission to assess.
-
-## 08 / Data & storage
-
-- Assessment history: `data/nighthawk.sqlite3` (SQLite)
-- Full reports: `data/reports/<scan_id>.json`
-- Exports: dashboard download buttons or CLI flags — HTML / JSON / Markdown
-
-All data stays on your machine.
-
-## 09 / Security & responsible use
-
-NIGHTHAWK-X is developed for **authorized security assessment and defensive research**.
-
-Safety restrictions implemented in this release:
-
-- Explicit authorization confirmation before every assessment.
-- Public-destination validation; private, loopback, link-local, reserved and multicast IPs are rejected; DNS-resolved addresses must be public.
-- Only HTTP/HTTPS on ports 80/443; no query strings, fragments, or embedded credentials in targets.
-- No automatic redirect following.
-- No HTML form submission — forms are inventoried, never posted.
-- No credential or session-cookie collection.
-- No brute force, no exploit payload execution, no destructive or state-changing checks.
-- Body reads are capped; requests are issued with a fixed user-agent and a scan time budget.
-
-**Known limitation:** DNS validation and the subsequent HTTP connection are not pinned to the same resolved address, so DNS rebinding remains a theoretical concern.
-
-An assessment result is not a guarantee that a website is secure. Findings require interpretation and validation by a human professional.
-
-Read [Safety Guidelines](docs/safety.md) before using the platform.
-
-## 10 / Testing
+**Safe Active assessment**
 
 ```bash
-python -m unittest discover -s tests -v
+python cli.py https://example.com --profile safe-active --confirm-authorized
 ```
 
-The suite covers target scope validation (private-IP rejection, scheme/port/query restrictions, public resolution acceptance).
+**Export reports**
 
-## 11 / Roadmap
+```bash
+python cli.py https://example.com --confirm-authorized \
+  --html report.html \
+  --json report.json \
+  --md report.md
+```
 
-- [ ] API security assessment (OpenAPI-driven, read-only)
-- [ ] GraphQL surface inventory
-- [ ] CVE/CWE intelligence feed integration
-- [ ] Assessment scheduling and diffing between scans
-- [ ] SARIF export
-- [ ] Plugin framework for community checks
+Replace `example.com` with a website you own or have explicit permission to assess. Do not scan systems without authorization.
 
-## 12 / Documentation
+## Reports and local data
+
+- Assessment history is stored locally in SQLite.
+- Full assessment data is stored as JSON report files.
+- The dashboard and CLI can produce standalone HTML, JSON, and Markdown reports.
+
+Reports may contain information about the assessed website. Review them before sharing and store them appropriately.
+
+## Security and responsible use
+
+NIGHTHAWK-X is intended for authorized defensive assessment and security education.
+
+Built-in safeguards include:
+
+- An explicit authorization confirmation in the dashboard and CLI.
+- Validation that rejects private, loopback, link-local, reserved, and multicast destinations.
+- Restricted HTTP/HTTPS destination ports.
+- Redirects are not automatically followed.
+- Forms are inspected but never submitted.
+- No brute force, credential harvesting, exploit payload execution, or destructive testing.
+- Bounded response reads and assessment time limits.
+- Redaction of detected secret-like values in evidence.
+- DNS-only subdomain lookups; the subdomain inventory does not initiate HTTP scans against discovered names.
+
+**Important limitation:** no automated scanner can guarantee that a website is secure. DNS and network behavior can also change between validation and connection. Treat results as leads for manual review, not as a certification.
+
+Read the [Safety Guidelines](safety.md) before running an assessment.
+
+## Testing
+
+Run the scope validation tests with:
+
+```bash
+python -m unittest test_scope -v
+```
+
+## Documentation
 
 | Document | Description |
 |---|---|
-| [Installation](docs/installation.md) | Setup details |
-| [Architecture](docs/architecture.md) | Engine and module design |
-| [Modules](docs/modules.md) | Implemented modules |
-| [Checks reference](docs/checks.md) | Full catalog of checks, severities, references |
-| [Safety](docs/safety.md) | Safety restrictions and responsible use |
+| [Installation](installation.md) | Setup and launch instructions |
+| [Architecture](architecture.md) | Assessment engine and request flow |
+| [Modules](modules.md) | Implemented modules |
+| [Checks reference](checks.md) | Check categories and references |
+| [Safety guidelines](safety.md) | Responsible-use rules |
+| [Plugin notes](plugins.md) | Plugin-related project notes |
 
-## 13 / License
+## Roadmap
 
-NIGHTHAWK-X is distributed under the MIT License. See the [LICENSE](LICENSE) file for details.
+Potential future directions:
+
+- Read-only API/OpenAPI assessment
+- GraphQL surface inventory
+- CVE/CWE intelligence integration
+- Assessment scheduling and result comparison
+- SARIF export
+- Extensible check/plugin framework
+
+These are roadmap ideas, not promises of currently available functionality.
+
+## License
+
+NIGHTHAWK-X is distributed under the MIT License. See [LICENSE](LICENSE).
 
 ---
 
