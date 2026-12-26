@@ -27,6 +27,22 @@ A multilingual, detection-only web security assessment platform built with Pytho
 
 </div>
 
+<div align="center">
+
+<table>
+<tr>
+<td align="center"><strong>15 CHECK MODULES</strong><br><sub>Defensive visibility</sub></td>
+<td align="center"><strong>4 LANGUAGES</strong><br><sub>Including Persian RTL</sub></td>
+<td align="center"><strong>3 EXPORTS</strong><br><sub>HTML · JSON · Markdown</sub></td>
+</tr>
+</table>
+
+<img src="dashboard.png" width="94%" alt="NIGHTHAWK-X 3.2 dashboard preview">
+
+<sub>RELEASE 3.2 · SECURITY WORKSPACE · TEAL ACCENTS</sub>
+
+</div>
+
 ---
 
 ![Section 1](https://img.shields.io/badge/SECTION%2001%20%E2%80%A2%20OVERVIEW-20C7B5?style=for-the-badge&labelColor=111827)
