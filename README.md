@@ -4,6 +4,8 @@
 
 # NIGHTHAWK-X
 
+![Subsection](https://img.shields.io/badge/◆-WEB%20SECURITY%20ASSESSMENT%20PLATFORM-168F85?style=flat-square&labelColor=1B2430)
+
 ### Web Security Assessment Platform
 
 **OBSERVE · ANALYZE · EXPLAIN · REMEDIATE**
@@ -25,6 +27,8 @@ A multilingual, detection-only web security assessment platform built with Pytho
 
 ---
 
+![Section 1](https://img.shields.io/badge/SECTION%2001%20%E2%80%A2%20OVERVIEW-20C7B5?style=for-the-badge&labelColor=111827)
+
 ## 🦅 Overview
 
 NIGHTHAWK-X is a Python-based platform for reviewing the externally observable security posture of websites. It helps website owners and authorized security teams identify configuration weaknesses, understand why those weaknesses matter, and prioritize defensive fixes.
@@ -37,6 +41,8 @@ Version **3.2.0** provides two ways to work:
 Both interfaces use the same assessment engine, so the core checks and report structure remain consistent.
 
 NIGHTHAWK-X is designed for **low-impact, detection-only assessment**. It is not an exploitation framework and does not attempt to break into systems.
+
+![Subsection](https://img.shields.io/badge/◆-PROJECT%20HIGHLIGHTS-168F85?style=flat-square&labelColor=1B2430)
 
 ### Project highlights
 
@@ -57,9 +63,13 @@ NIGHTHAWK-X is designed for **low-impact, detection-only assessment**. It is not
 
 ---
 
+![Section 2](https://img.shields.io/badge/SECTION%2002%20%E2%80%A2%20SCREENSHOTS-20C7B5?style=for-the-badge&labelColor=111827)
+
 ## 📸 Screenshots
 
 The screenshots below are stored in this repository and show the dashboard, assessment output, finding details, exported report, and Persian right-to-left interface.
+
+![Subsection](https://img.shields.io/badge/◆-MAIN%20DASHBOARD-168F85?style=flat-square&labelColor=1B2430)
 
 ### Main dashboard
 
@@ -69,6 +79,8 @@ The screenshots below are stored in this repository and show the dashboard, asse
   <sub>Main dashboard · Assessment workspace and navigation</sub>
 </div>
 
+![Subsection](https://img.shields.io/badge/◆-ASSESSMENT%20RESULTS-168F85?style=flat-square&labelColor=1B2430)
+
 ### Assessment results
 
 <div align="center">
@@ -76,6 +88,8 @@ The screenshots below are stored in this repository and show the dashboard, asse
   <br>
   <sub>Assessment results · Findings and risk overview</sub>
 </div>
+
+![Subsection](https://img.shields.io/badge/◆-FINDING%20ANALYSIS-168F85?style=flat-square&labelColor=1B2430)
 
 ### Finding analysis
 
@@ -85,6 +99,8 @@ The screenshots below are stored in this repository and show the dashboard, asse
   <sub>Finding analysis · Scenario, evidence, and remediation context</sub>
 </div>
 
+![Subsection](https://img.shields.io/badge/◆-STANDALONE%20HTML%20REPORT-168F85?style=flat-square&labelColor=1B2430)
+
 ### Standalone HTML report
 
 <div align="center">
@@ -92,6 +108,8 @@ The screenshots below are stored in this repository and show the dashboard, asse
   <br>
   <sub>HTML report · A self-contained report designed for viewing and printing</sub>
 </div>
+
+![Subsection](https://img.shields.io/badge/◆-PERSIAN%20INTERFACE-168F85?style=flat-square&labelColor=1B2430)
 
 ### Persian interface
 
@@ -103,7 +121,11 @@ The screenshots below are stored in this repository and show the dashboard, asse
 
 ---
 
+![Section 3](https://img.shields.io/badge/SECTION%2003%20%E2%80%A2%20FEATURES-20C7B5?style=for-the-badge&labelColor=111827)
+
 ## ✨ Features
+
+![Subsection](https://img.shields.io/badge/◆-1.%20TRANSPORT%20SECURITY%20AND%20TLS-168F85?style=flat-square&labelColor=1B2430)
 
 ### 1. Transport security and TLS
 
@@ -114,6 +136,8 @@ Reviews observable transport configuration, including:
 - Supported TLS protocol versions
 - Cipher-suite security indicators
 - HTTP Strict Transport Security (HSTS) configuration and policy quality
+
+![Subsection](https://img.shields.io/badge/◆-2.%20HTTP%20SECURITY%20HEADERS-168F85?style=flat-square&labelColor=1B2430)
 
 ### 2. HTTP security headers
 
@@ -130,9 +154,13 @@ Checks the presence and configuration of important browser security headers, inc
 
 It also reviews selected header values and highlights hardening opportunities.
 
+![Subsection](https://img.shields.io/badge/◆-3.%20CORS%20POSTURE-168F85?style=flat-square&labelColor=1B2430)
+
 ### 3. CORS posture
 
 Reviews observable Cross-Origin Resource Sharing behavior using a limited safe-active check. Results are reported as configuration signals for the site owner to verify.
+
+![Subsection](https://img.shields.io/badge/◆-4.%20COOKIE%20SECURITY-168F85?style=flat-square&labelColor=1B2430)
 
 ### 4. Cookie security
 
@@ -143,6 +171,8 @@ Inspects cookie attributes such as:
 - SameSite
 
 It also provides session-identifier quality hints where sufficient observable information is available. It does not collect or attempt to reuse session credentials.
+
+![Subsection](https://img.shields.io/badge/◆-5.%20TECHNOLOGY%20FINGERPRINTING-168F85?style=flat-square&labelColor=1B2430)
 
 ### 5. Technology fingerprinting
 
@@ -155,6 +185,8 @@ Identifies technology indicators exposed through public responses, such as:
 - Visible software and library versions
 
 Fingerprint results are observations, not guaranteed identification.
+
+![Subsection](https://img.shields.io/badge/◆-6.%20HTML%20AND%20PAGE-LEVEL%20REVIEW-168F85?style=flat-square&labelColor=1B2430)
 
 ### 6. HTML and page-level review
 
@@ -170,15 +202,21 @@ Reviews selected page content for defensive signals, including:
 
 Forms are inventoried only. They are never submitted.
 
+![Subsection](https://img.shields.io/badge/◆-7.%20JAVASCRIPT%20LIBRARY%20INVENTORY-168F85?style=flat-square&labelColor=1B2430)
+
 ### 7. JavaScript library inventory
 
 Identifies recognizable JavaScript libraries and versions exposed by a page, then reports selected known version-risk and lifecycle indicators.
+
+![Subsection](https://img.shields.io/badge/◆-8.%20SECRET-PATTERN%20DETECTION-168F85?style=flat-square&labelColor=1B2430)
 
 ### 8. Secret-pattern detection
 
 Looks for patterns that may indicate accidentally exposed credentials or private-key material in inspected page content.
 
 **Sensitive evidence is redacted in reports.** A finding is an exposure warning to investigate, not proof that a discovered string is valid or usable.
+
+![Subsection](https://img.shields.io/badge/◆-9.%20WELL-KNOWN%20RESOURCE%20CHECKS-168F85?style=flat-square&labelColor=1B2430)
 
 ### 9. Well-known resource checks
 
@@ -188,6 +226,8 @@ Reviews selected public resources, including:
 - security.txt
 - sitemap.xml
 - Standard discovery and account-related resources covered by the relevant checks
+
+![Subsection](https://img.shields.io/badge/◆-10.%20DNS%20AND%20EMAIL-SECURITY%20REVIEW-168F85?style=flat-square&labelColor=1B2430)
 
 ### 10. DNS and email-security review
 
@@ -200,15 +240,21 @@ Reviews selected DNS records and email-security configuration:
 
 The results help identify missing or permissive policy signals that administrators may want to review.
 
+![Subsection](https://img.shields.io/badge/◆-11.%20SUBDOMAIN%20INVENTORY-168F85?style=flat-square&labelColor=1B2430)
+
 ### 11. Subdomain inventory
 
 Performs DNS-based discovery for selected common subdomain names and reports relevant DNS observations, including potential dangling-CNAME indicators.
 
 Subdomain discovery is DNS-only. It does not automatically launch HTTP assessments against discovered subdomains.
 
+![Subsection](https://img.shields.io/badge/◆-12.%20HTTP%20METHOD%20VISIBILITY-168F85?style=flat-square&labelColor=1B2430)
+
 ### 12. HTTP method visibility
 
 Uses a limited OPTIONS-based review to report methods disclosed by the target's HTTP response.
+
+![Subsection](https://img.shields.io/badge/◆-13.%20SENSITIVE-PATH%20EXPOSURE%20REVIEW-168F85?style=flat-square&labelColor=1B2430)
 
 ### 13. Sensitive-path exposure review
 
@@ -216,11 +262,15 @@ Includes **71 read-only path checks** with content-signature verification. The p
 
 A path name or HTTP status alone is not treated as sufficient proof of exposure. Findings depend on the response evidence and signature checks.
 
+![Subsection](https://img.shields.io/badge/◆-14.%20LIMITED%20SAME-HOST%20CRAWLER-168F85?style=flat-square&labelColor=1B2430)
+
 ### 14. Limited same-host crawler
 
 The Safe Active profile can perform a bounded crawl of the same host to review selected page-level security signals. The crawler is constrained by page and request limits.
 
 ---
+
+![Section 4](https://img.shields.io/badge/SECTION%2004%20%E2%80%A2%20ASSESSMENT%20PROFILES-20C7B5?style=for-the-badge&labelColor=111827)
 
 ## 🎯 Assessment profiles
 
@@ -237,9 +287,13 @@ The actual checks and request count depend on the target's responses and which c
 
 ---
 
+![Section 5](https://img.shields.io/badge/SECTION%2005%20%E2%80%A2%20FINDINGS%2C%20RISK%20SCORE%2C%20AND%20REPORTS-20C7B5?style=for-the-badge&labelColor=111827)
+
 ## 📊 Findings, risk score, and reports
 
 NIGHTHAWK-X organizes observations into findings so that a site owner can review and act on them.
+
+![Subsection](https://img.shields.io/badge/◆-FINDING%20DETAILS-168F85?style=flat-square&labelColor=1B2430)
 
 ### Finding details
 
@@ -255,6 +309,8 @@ Depending on the check, a finding can include:
 | Attack scenario | A defensive explanation of how the weakness could be abused |
 | Remediation | Recommended steps for the system owner |
 | References | Relevant CWE and OWASP references, where available |
+
+![Subsection](https://img.shields.io/badge/◆-RISK%20SCORE-168F85?style=flat-square&labelColor=1B2430)
 
 ### Risk score
 
@@ -273,6 +329,8 @@ Informational findings do not add points to this score.
 
 The score is a prioritization aid, not a probability of compromise, a compliance certification, or a guarantee of security. Always review the individual findings and their evidence.
 
+![Subsection](https://img.shields.io/badge/◆-REPORT%20FORMATS-168F85?style=flat-square&labelColor=1B2430)
+
 ### Report formats
 
 Reports can be exported in three formats:
@@ -284,6 +342,8 @@ Reports can be exported in three formats:
 The dashboard also provides local assessment history. The application stores report data as JSON and maintains a SQLite index for listing saved assessments.
 
 ---
+
+![Section 6](https://img.shields.io/badge/SECTION%2006%20%E2%80%A2%20HOW%20IT%20WORKS-20C7B5?style=for-the-badge&labelColor=111827)
 
 ## 🧭 How it works
 
@@ -311,6 +371,8 @@ The dashboard and CLI share the same assessment flow:
        HTML / JSON / Markdown
 ```
 
+![Subsection](https://img.shields.io/badge/◆-MAIN%20COMPONENTS-168F85?style=flat-square&labelColor=1B2430)
+
 ### Main components
 
 | Component | Responsibility |
@@ -331,7 +393,11 @@ For additional technical detail, see [architecture.md](architecture.md) and [mod
 
 ---
 
+![Section 7](https://img.shields.io/badge/SECTION%2007%20%E2%80%A2%20%EF%B8%8F%20INSTALLATION-20C7B5?style=for-the-badge&labelColor=111827)
+
 ## 🛠️ Installation
+
+![Subsection](https://img.shields.io/badge/◆-REQUIREMENTS-168F85?style=flat-square&labelColor=1B2430)
 
 ### Requirements
 
@@ -340,12 +406,16 @@ For additional technical detail, see [architecture.md](architecture.md) and [mod
 - Windows 10/11 or Linux
 - Network access for installing dependencies
 
+![Subsection](https://img.shields.io/badge/◆-1.%20CLONE%20THE%20REPOSITORY-168F85?style=flat-square&labelColor=1B2430)
+
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/DENJI-MAX/NIGHTHAWK-SECURITY-3.2.git
 cd NIGHTHAWK-SECURITY-3.2
 ```
+
+![Subsection](https://img.shields.io/badge/◆-2.%20CREATE%20A%20VIRTUAL%20ENVIRONMENT-168F85?style=flat-square&labelColor=1B2430)
 
 ### 2. Create a virtual environment
 
@@ -363,6 +433,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
+![Subsection](https://img.shields.io/badge/◆-3.%20INSTALL%20DEPENDENCIES-168F85?style=flat-square&labelColor=1B2430)
+
 ### 3. Install dependencies
 
 ```bash
@@ -378,6 +450,8 @@ The runtime dependencies are:
 
 The DNS resolver uses Python's standard library.
 
+![Subsection](https://img.shields.io/badge/◆-4.%20LAUNCH%20THE%20DASHBOARD-168F85?style=flat-square&labelColor=1B2430)
+
 ### 4. Launch the dashboard
 
 ```bash
@@ -392,9 +466,13 @@ The application is configured to bind to the local loopback interface by default
 
 ---
 
+![Section 8](https://img.shields.io/badge/SECTION%2008%20%E2%80%A2%20USAGE-20C7B5?style=for-the-badge&labelColor=111827)
+
 ## 🚀 Usage
 
 Only assess websites that you own or for which you have explicit permission.
+
+![Subsection](https://img.shields.io/badge/◆-DASHBOARD%20WORKFLOW-168F85?style=flat-square&labelColor=1B2430)
 
 ### Dashboard workflow
 
@@ -406,6 +484,8 @@ Only assess websites that you own or for which you have explicit permission.
 6. Start the assessment.
 7. Review findings, evidence, and remediation guidance.
 8. Export the report in the format you need.
+
+![Subsection](https://img.shields.io/badge/◆-COMMAND-LINE%20INTERFACE-168F85?style=flat-square&labelColor=1B2430)
 
 ### Command-line interface
 
@@ -436,9 +516,13 @@ Replace `example.com` with a domain you are authorized to assess. These examples
 
 ---
 
+![Section 9](https://img.shields.io/badge/SECTION%2009%20%E2%80%A2%20SECURITY%20%26%20RESPONSIBLE%20USE-20C7B5?style=for-the-badge&labelColor=111827)
+
 ## 🔐 Security & responsible use
 
 NIGHTHAWK-X is intended for authorized defensive assessment, learning, and security configuration review.
+
+![Subsection](https://img.shields.io/badge/◆-BUILT-IN%20SAFETY%20BOUNDARIES-168F85?style=flat-square&labelColor=1B2430)
 
 ### Built-in safety boundaries
 
@@ -459,6 +543,8 @@ The current implementation includes safeguards such as:
 - Secret-like evidence is redacted in reports.
 - Subdomain inventory uses DNS queries rather than automatically probing discovered hosts over HTTP.
 
+![Subsection](https://img.shields.io/badge/◆-IMPORTANT%20LIMITATIONS-168F85?style=flat-square&labelColor=1B2430)
+
 ### Important limitations
 
 - A clean report does not prove that a website is secure.
@@ -472,6 +558,8 @@ The current implementation includes safeguards such as:
 
 ---
 
+![Section 10](https://img.shields.io/badge/SECTION%2010%20%E2%80%A2%20TESTING-20C7B5?style=for-the-badge&labelColor=111827)
+
 ## 🧪 Testing
 
 The repository includes scope validation tests.
@@ -483,6 +571,8 @@ python -m unittest test_scope -v
 ```
 
 ---
+
+![Section 11](https://img.shields.io/badge/SECTION%2011%20%E2%80%A2%20REPOSITORY%20STRUCTURE-20C7B5?style=for-the-badge&labelColor=111827)
 
 ## 📁 Repository structure
 
@@ -537,6 +627,8 @@ NIGHTHAWK-SECURITY-3.2/
 
 ---
 
+![Section 12](https://img.shields.io/badge/SECTION%2012%20%E2%80%A2%20DOCUMENTATION-20C7B5?style=for-the-badge&labelColor=111827)
+
 ## 📚 Documentation
 
 | File | Description |
@@ -550,6 +642,8 @@ NIGHTHAWK-SECURITY-3.2/
 
 ---
 
+![Section 13](https://img.shields.io/badge/SECTION%2013%20%E2%80%A2%20%EF%B8%8F%20ROADMAP-20C7B5?style=for-the-badge&labelColor=111827)
+
 ## 🗺️ Roadmap
 
 The following items are ideas for future development. They are **not included as completed features in version 3.2.0**.
@@ -562,6 +656,8 @@ The following items are ideas for future development. They are **not included as
 - Declarative community check/plugin framework
 
 ---
+
+![Section 14](https://img.shields.io/badge/SECTION%2014%20%E2%80%A2%20CONTRIBUTING-20C7B5?style=for-the-badge&labelColor=111827)
 
 ## 🤝 Contributing
 
@@ -578,6 +674,8 @@ Please do not submit changes that add credential theft, brute force, destructive
 
 ---
 
+![Section 15](https://img.shields.io/badge/SECTION%2015%20%E2%80%A2%20LICENSE-20C7B5?style=for-the-badge&labelColor=111827)
+
 ## 📄 License
 
 NIGHTHAWK-X is distributed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
@@ -585,6 +683,8 @@ NIGHTHAWK-X is distributed under the **MIT License**. See the [LICENSE](LICENSE)
 ---
 
 <div align="center">
+
+![Section 16](https://img.shields.io/badge/SECTION%2016%20%E2%80%A2%20NIGHTHAWK-X%203.2.0-20C7B5?style=for-the-badge&labelColor=111827)
 
 ## NIGHTHAWK-X 3.2.0
 
