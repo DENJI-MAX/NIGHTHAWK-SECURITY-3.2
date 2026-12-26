@@ -1,21 +1,23 @@
-<div align="center">\n\n<img src="https://capsule-render.vercel.app/api?type=venom&height=240&color=0%3A08090d%2C48%3A241207%2C100%3Aff7a18&text=NIGHTHAWK-X&fontColor=ffffff&fontSize=54&fontAlignY=43&desc=WEB%20SECURITY%20ASSESSMENT%20PLATFORM&descAlignY=65&descSize=17&animation=fadeIn&font=Orbitron" width="100%" alt="NIGHTHAWK-X animated banner" />\n\n</div>\n\n<div align="center">
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=venom&height=255&color=0%3A07111C%2C50%3A12364A%2C100%3A20C7B5&text=NIGHTHAWK-X&fontColor=ffffff&fontSize=58&fontAlignY=42&desc=WEB%20SECURITY%20ASSESSMENT%20PLATFORM&descAlignY=65&descSize=16&animation=fadeIn&font=Orbitron" width="100%" alt="Animated NIGHTHAWK-X 3.2 banner" />
 
 # NIGHTHAWK-X
 
-### WEB SECURITY ASSESSMENT PLATFORM
+### Web Security Assessment Platform
 
-**See the security posture. Understand the exposure. Know what to fix.**
+**OBSERVE · ANALYZE · EXPLAIN · REMEDIATE**
 
-A multilingual, detection-only web security assessment platform built with Python. NIGHTHAWK-X brings a web dashboard, command-line interface, modular checks, and detailed reports together in one local tool.
+See the security posture. Understand the exposure. Know what to fix.
+
+A multilingual, detection-only web security assessment platform built with Python, combining a web dashboard, CLI, modular checks, and detailed reports.
 
 <p>
-  <a href="https://github.com/DENJI-MAX/NIGHTHAWK-SECURITY-3.2"><img src="https://img.shields.io/badge/Release-3.2.0-ff8a3d?style=for-the-badge" alt="Release 3.2.0"></a>
+  <a href="https://github.com/DENJI-MAX/NIGHTHAWK-SECURITY-3.2"><img src="https://img.shields.io/badge/Release-3.2.0-20C7B5?style=for-the-badge" alt="Release 3.2.0"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+"></a>
   <a href="https://flask.palletsprojects.com/"><img src="https://img.shields.io/badge/Flask-3.x-222222?style=for-the-badge&logo=flask" alt="Flask 3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge" alt="MIT License"></a>
 </p>
-
-**OBSERVE · ANALYZE · EXPLAIN · REMEDIATE**
 
 [Overview](#-overview) · [Screenshots](#-screenshots) · [Features](#-features) · [Installation](#-installation) · [Usage](#-usage) · [Architecture](#-how-it-works) · [Safety](#-security--responsible-use)
 
