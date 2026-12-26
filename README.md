@@ -415,33 +415,38 @@ For additional technical detail, see [architecture.md](architecture.md) and [mod
 
 ## 🛠️ Installation
 
-![Subsection](https://img.shields.io/badge/◆-REQUIREMENTS-168F85?style=flat-square&labelColor=1B2430)
+NIGHTHAWK-X requires **Python 3.11 or newer**. Follow the steps for your operating system.
 
 ### Requirements
 
-- Python **3.11 or newer**
+- Python 3.11+
 - pip
+- Git (or download the repository as a ZIP)
 - Windows 10/11 or Linux
-- Network access for installing dependencies
+- Internet access to install dependencies
 
-![Subsection](https://img.shields.io/badge/◆-1.%20CLONE%20THE%20REPOSITORY-168F85?style=flat-square&labelColor=1B2430)
-
-### 1. Clone the repository
+### 1. Download the project
 
 ```bash
 git clone https://github.com/DENJI-MAX/NIGHTHAWK-SECURITY-3.2.git
 cd NIGHTHAWK-SECURITY-3.2
 ```
 
-![Subsection](https://img.shields.io/badge/◆-2.%20CREATE%20A%20VIRTUAL%20ENVIRONMENT-168F85?style=flat-square&labelColor=1B2430)
+You can also use **Code → Download ZIP** on GitHub, extract it, and open a terminal in the extracted folder. The terminal must be in the directory containing `app.py`, `cli.py`, and `requirements.txt`.
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
 **Windows PowerShell**
 
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation, use Command Prompt:
+
+```bat
+.venv\Scripts\activate.bat
 ```
 
 **Linux**
@@ -451,40 +456,60 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-![Subsection](https://img.shields.io/badge/◆-3.%20INSTALL%20DEPENDENCIES-168F85?style=flat-square&labelColor=1B2430)
-
 ### 3. Install dependencies
+
+Run these commands after activating the virtual environment:
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-The runtime dependencies are:
+The listed runtime dependencies are Flask, Requests, and Beautiful Soup.
 
-- Flask
-- Requests
-- Beautiful Soup
-
-The DNS resolver uses Python's standard library.
-
-![Subsection](https://img.shields.io/badge/◆-4.%20LAUNCH%20THE%20DASHBOARD-168F85?style=flat-square&labelColor=1B2430)
-
-### 4. Launch the dashboard
+### 4. Start the dashboard
 
 ```bash
 python app.py
 ```
 
-Open the local dashboard in your browser:
+Then open **http://127.0.0.1:5000** in your browser. The application is configured to listen on the local computer.
 
-**http://127.0.0.1:5000**
+### 5. Use the CLI (optional)
 
-The application is configured to bind to the local loopback interface by default.
+Only assess a website you own or have explicit permission to assess. The CLI requires the `--confirm-authorized` flag.
+
+**Passive profile**
+
+```bash
+python cli.py https://example.com --confirm-authorized
+```
+
+**Safe Active profile**
+
+```bash
+python cli.py https://example.com --profile safe-active --confirm-authorized
+```
+
+**Export reports**
+
+```bash
+python cli.py https://example.com --confirm-authorized --html report.html --json report.json --md report.md
+```
+
+### Troubleshooting
+
+| Error or issue | What to do |
+|---|---|
+| `python` is not recognized | On Windows, try `py -3.11`. Make sure Python was added to PATH. |
+| `No module named flask` | Activate `.venv` and run `python -m pip install -r requirements.txt` again. |
+| Port 5000 is already in use | Close the other local application using that port. |
+| The dashboard does not open | Check that the server started successfully, then visit `http://127.0.0.1:5000`. |
+| `No module named scanner` or `scanner.checks` | This is a missing project-package issue, not a pip issue. See the important note below. |
+
+> **Important repository note:** The current committed source tree is not yet runnable as-is. `app.py` and `cli.py` import `scanner.engine`, `scanner.report`, and `scanner.storage`, but the repository root does not currently contain a `scanner/` package. The engine also expects `scanner.checks`. Installing dependencies cannot create these missing project modules. The source layout must be repaired before the launch commands will work.
 
 ---
-
-![Section 8](https://img.shields.io/badge/SECTION%2008%20%E2%80%A2%20USAGE-20C7B5?style=for-the-badge&labelColor=111827)
 
 ## 🚀 Usage
 
