@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center">\n\n<img src="https://capsule-render.vercel.app/api?type=venom&height=240&color=0%3A08090d%2C48%3A241207%2C100%3Aff7a18&text=NIGHTHAWK-X&fontColor=ffffff&fontSize=54&fontAlignY=43&desc=WEB%20SECURITY%20ASSESSMENT%20PLATFORM&descAlignY=65&descSize=17&animation=fadeIn&font=Orbitron" width="100%" alt="NIGHTHAWK-X animated banner" />\n\n</div>\n\n<div align="center">
 
 # NIGHTHAWK-X
 
