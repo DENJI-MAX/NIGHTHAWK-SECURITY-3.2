@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&height=255&color=0%3A07111C%2C50%3A12364A%2C100%3A20C7B5&text=NIGHTHAWK-X&fontColor=ffffff&fontSize=58&fontAlignY=42&desc=WEB%20SECURITY%20ASSESSMENT%20PLATFORM&descAlignY=65&descSize=16&animation=fadeIn&font=Orbitron" width="100%" alt="Animated NIGHTHAWK-X 3.2 banner" />
+<img src="https://capsule-render.vercel.app/api?type=venom&height=270&color=0%3A070B14%2C50%3A14283D%2C100%3A20C7B5&text=NIGHTHAWK-X%203.2&fontColor=ffffff&fontSize=68&fontAlignY=42&desc=WEB%20SECURITY%20ASSESSMENT%20PLATFORM&descAlignY=66&descSize=17&animation=fadeIn&font=Orbitron" width="100%" alt="NIGHTHAWK-X 3.2 project title banner" />
 
-# NIGHTHAWK-X
+<h1 align="center"><strong>🦅 NIGHTHAWK-X 3.2</strong></h1>
+
+<p align="center"><strong>WEB SECURITY ASSESSMENT PLATFORM</strong></p>
 
 ![Subsection](https://img.shields.io/badge/◆-WEB%20SECURITY%20ASSESSMENT%20PLATFORM-168F85?style=flat-square&labelColor=1B2430)
 
