@@ -505,9 +505,9 @@ python cli.py https://example.com --confirm-authorized --html report.html --json
 | `No module named flask` | Activate `.venv` and run `python -m pip install -r requirements.txt` again. |
 | Port 5000 is already in use | Close the other local application using that port. |
 | The dashboard does not open | Check that the server started successfully, then visit `http://127.0.0.1:5000`. |
-| `No module named scanner` or `scanner.checks` | This is a missing project-package issue, not a pip issue. See the important note below. |
+| `No module named scanner` or `scanner.checks` | Confirm that you downloaded the latest repository version and that the `scanner/` directory exists beside `app.py`. |
 
-> **Important repository note:** The current committed source tree is not yet runnable as-is. `app.py` and `cli.py` import `scanner.engine`, `scanner.report`, and `scanner.storage`, but the repository root does not currently contain a `scanner/` package. The engine also expects `scanner.checks`. Installing dependencies cannot create these missing project modules. The source layout must be repaired before the launch commands will work.
+> **Repository layout:** The scanner engine, report/storage modules, and detection checks are organized under `scanner/`. The Flask page and browser assets are stored in `templates/` and `static/`. Download the latest repository archive so these folders are present before running the launch commands.
 
 ---
 
